@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Duo from '../components/Duo.astro';
+import { projects, email, github } from '../content';
+import { scenes } from '../scenes';
+---
+<Base description="Tanvi Kokitkar is a product designer who also writes the code. Case studies: Vault, a savings app, and Wanderly, a travel site for South Korea.">
+  <section class="hero"><h1 class="huge" data-calm>I design products and write the code for them.</h1></section>
+
+  <section class="work">
+    <h2 class="huge" data-calm>Works</h2>
+    {Object.entries(projects).map(([id, p]) => (
+      <a class:list={['project glass', id]} href={p.href}>
+        <Duo name={id} shots={scenes[id]} eager={id === 'vault'} />
+        <div class="text">
+          <h3 class="big">{p.title}</h3>
+          <p class="soft">{p.line}</p>
+          <p class="pill">View case study</p>
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <section class="end">
+    <p class="note" data-calm>For my tech projects, visit my <a href={github}>GitHub</a>.</p>
+    <div class="cta">
+      <h2 class="huge" data-calm>Need a designer who can build it too?</h2>
+      <form class="glass" data-to={email}>
+        <label class="hidden" for="message">Your message</label>
+        <textarea id="message" rows="2" placeholder="Start typing, they’ll make room…"></textarea>
+        <div><span class="mono">opens in your email</span><button type="submit" aria-label="Write this email">↑</button></div>
+      </form>
+      <div class="starts">{['I have a role for you', 'Let’s build something', 'Just saying hi'].map((s) => <button class="pill" type="button">{s}</button>)}</div>
+      <p class="soft" data-calm>or write to <a href={`mailto:${email}`}>{email}</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.cta form')!, message = form.querySelector('textarea')!;
+  form.addEventListener('submit', (e) => { e.preventDefault(); location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Hello Tanvi')}&body=${encodeURIComponent(message.value)}`; });
+  document.querySelectorAll<HTMLButtonElement>('.starts button').forEach((b) => b.addEventListener('click', () => { message.value = b.textContent + '. '; message.focus(); message.dispatchEvent(new Event('input')); }));
+</script>
+
+<style>
+  .hero { display: grid; place-items: center; min-height: calc(88svh - 74px); padding: 0 var(--edge) 6svh; text-align: center; }
+  h1 { max-width: 12em; }
+  .work { display: grid; gap: clamp(20px, 2.4vw, 36px); padding: 0 var(--edge); }
+  .work > h2 { justify-self: start; margin-bottom: clamp(4px, 1vw, 16px); }
+  .project { display: grid; grid-template-columns: 1fr 1fr; padding: 12px; border-radius: 28px; text-decoration: none; }
+  .text { display: grid; align-content: center; justify-items: start; gap: 16px; padding: clamp(20px, 5vw, 84px); }
+  .text .pill { margin-top: 10px; }
+  .end { display: grid; justify-items: center; gap: clamp(72px, 9vw, 140px); padding: clamp(80px, 10vw, 160px) var(--edge) clamp(56px, 7vw, 110px); text-align: center; }
+  .note { font-size: clamp(18px, 1.5vw, 22px); }
+  .cta { display: grid; justify-items: center; gap: 16px; width: 100%; }
+  .cta h2 { max-width: 11em; margin-bottom: 20px; }
+  form { width: min(100%, 720px); padding: 20px 20px 16px 24px; text-align: left; }
+  form:focus-within { border-color: rgb(24 60 95 / 0.4); }
+  textarea { display: block; width: 100%; border: 0; background: none; resize: none; color: inherit; font: inherit; font-size: 18px; outline: none; }
+  textarea::placeholder { color: #5f6b78; opacity: 1; }
+  form div { display: flex; justify-content: space-between; align-items: center; }
+  form button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #dde9f3; color: var(--ink); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  form button:hover { background: var(--ink); color: #fff; }
+  .starts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  @media (max-width: 760px) { .project { grid-template-columns: 1fr; } .text { gap: 10px; padding: 22px 12px 16px; } }
+</style>

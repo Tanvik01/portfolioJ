@@ -1,0 +1,116 @@
+---
+import Case from '../../components/Case.astro';
+import Crop from '../../components/Crop.astro';
+import landing from '../../assets/wanderly/landing.png';
+import places from '../../assets/wanderly/places.png';
+import seoul from '../../assets/wanderly/seoul.png';
+import food from '../../assets/wanderly/food.png';
+import offers from '../../assets/wanderly/offers.png';
+import plan from '../../assets/wanderly/plan.png';
+
+// Where each hour sits on the Seoul page, in the design's pixels
+const stops: [string, number][] = [['Before you set off', 0], ['09:00, Gyeongbokgung Palace', 1230], ['10:30, rent a hanbok', 2200], ['13:00, Gwangjang Market', 2950], ['18:30, sunset on Namsan', 3960], ['21:00, follow the signs', 4640]];
+const half = '(max-width: 860px) 42vw, 25vw';
+---
+<Case id="wanderly" headline="Exploring South Korea with intention." description="A travel discovery site designed to make exploring South Korea feel more visual, personal and effortless."
+  intro="A travel site that starts with story and mood, and leaves the logistics for last."
+  facts={[["Role","Web design"],["Scope","Desktop web, six pages"],["Kind","Self-directed practice project"]]}>
+  
+
+  <section class="wide glass" id="problem">
+    <div>
+      <h2 class="big">Most travel sites ask what you’d like to book next.</h2>
+      <p class="soft">They open with inventory grids, filters and top-10 lists. The atmosphere that makes someone want to go gets buried.</p>
+    </div>
+    <ul class="points">
+      <li><h3 class="mid">Tiring to look at</h3><p class="soft">Crowded pages put ads ahead of images and narrative.</p></li>
+      <li><h3 class="mid">Culture flattened into lists</h3><p class="soft">Heritage and food become bullet points with star ratings.</p></li>
+      <li><h3 class="mid">No sense of journey</h3><p class="soft">People jump between maps, blogs and booking engines.</p></li>
+    </ul>
+  </section>
+
+  <section class="part" id="places">
+    <div class="panel grid shots">
+      <Crop src={places} h={1270} alt="Places page: a dotted map of South Korea with routes and travel times from Seoul" />
+    </div>
+    <div class="words glass">
+      <h2 class="big">Start with the map.</h2>
+      <p class="soft">Six stops, each labelled with its travel time from Seoul. The size of the country is clear before anyone picks a place.</p>
+    </div>
+  </section>
+
+  <section class="part" id="seoul">
+    <div class="panel grid shots">
+      <Crop src={seoul} h={1230} alt="Seoul page: one day in the city, from a palace in the morning to neon streets at night" />
+    </div>
+    <div class="words glass">
+      <h2 class="big">One day, start to finish.</h2>
+      <p class="soft">Seoul is told as a single day, from palace gates to neon signs. The background follows the sky, so scrolling feels like time passing.</p>
+      <div class="try">
+        <label for="hour">Move through the day</label>
+        <input id="hour" type="range" min="0" max={stops.length - 1} value="0" aria-valuetext={stops[0][0]} data-stops={JSON.stringify(stops.map(([label, y]) => [label, (y / (seoul.height - 1230)) * 100]))} />
+        <output for="hour">{stops[0][0]}</output>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="food">
+    <div class="panel grid shots">
+      <Crop src={food} y={0} h={2240} sizes={half} alt="Food page, top: a round table of dishes, then bibimbap, kimchi stew and tteokbokki" />
+      <Crop src={food} y={2240} h={2240} sizes={half} alt="Food page, below: cold noodles, kimbap and patbingsu, then Korean phrases" />
+    </div>
+    <div class="words glass">
+      <h2 class="big">A table, not a top ten.</h2>
+      <p class="soft">Food is laid out the way it’s served, with everything on the table at once. Each dish gets one line on how to eat it and a spice level.</p>
+      <p class="soft">Four phrases help people order out loud.</p>
+    </div>
+  </section>
+
+  <section class="part" id="offers">
+    <div class="panel grid shots">
+      <Crop src={offers} y={0} h={2230} sizes={half} alt="Offers page, top: three overlapping tickets, then this season’s offers" />
+      <Crop src={offers} y={2230} h={2230} sizes={half} alt="Offers page, below: more tickets, then a list of free things to do" />
+    </div>
+    <div class="words glass">
+      <h2 class="big">Offers that look like tickets.</h2>
+      <p class="soft">Each offer is a ticket with a place, a price and a length of stay. No countdowns and no star ratings.</p>
+      <p class="soft">The same page lists what’s free, like a palace visit in a hanbok.</p>
+    </div>
+  </section>
+
+  <section class="part" id="plan">
+    <div class="panel grid shots">
+      <Crop src={plan} y={850} h={1470} alt="Plan your trip page: month, nights, cities and pace, beside a ticket for 8 nights in October" />
+    </div>
+    <div class="words glass">
+      <h2 class="big">Logistics come last.</h2>
+      <p class="soft">Planning is five questions along a train line. A ticket beside them fills in with each answer, so the trip takes shape as you go.</p>
+    </div>
+  </section>
+
+  <section class="wide glass" id="next">
+    <div>
+      <h2 class="big">What I’d test next.</h2>
+      <p class="soft">This is a concept built on informed assumptions. The hard part was staying rich in story while keeping wayfinding clear.</p>
+    </div>
+    <ul class="points">
+      <li><h3 class="mid">Browsing to planning</h3><p class="soft">How real travellers move from looking around to a day-by-day plan.</p></li>
+    </ul>
+  </section>
+</Case>
+
+<script>
+  const hour = document.querySelector<HTMLInputElement>('#hour')!;
+  const page = document.querySelector<HTMLElement>('#seoul img')!;
+  const stops: [string, number][] = JSON.parse(hour.dataset.stops!);
+  hour.addEventListener('input', () => {
+    const [label, y] = stops[+hour.value];
+    page.style.objectPosition = `0 ${y}%`;
+    hour.setAttribute('aria-valuetext', label);
+    hour.closest('.try')!.querySelector('output')!.textContent = label;
+  });
+</script>
+
+<style is:global>
+  #seoul img { transition: object-position 1.2s var(--ease); }
+</style>

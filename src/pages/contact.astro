@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../content';
+---
+<Base description="Contact Tanvi Kokitkar by email, LinkedIn or GitHub.">
+  <div class="contact">
+    <h1 class="huge" data-calm>Say hello.</h1>
+    <ul class="glass">{links.map(([k, v, href]) => <li><a href={href}><span class="mono">{k}</span><span class="mid">{v}</span></a></li>)}</ul>
+  </div>
+</Base>
+
+<style>
+  .contact { display: grid; justify-items: center; align-content: center; gap: clamp(40px, 5vw, 72px); height: 100%; padding: 24px var(--edge); }
+  ul { width: min(100%, 680px); padding: 8px 26px; } li + li { border-top: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: 6em 1fr; gap: 2px 16px; align-items: baseline; padding: 20px 0; text-decoration: none; overflow-wrap: anywhere; }
+  a:hover .mid { text-decoration: underline; text-decoration-thickness: 1px; }
+  @media (max-width: 520px) { a { grid-template-columns: 1fr; } }
+</style>

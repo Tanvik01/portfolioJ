@@ -1,0 +1,42 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+:root { --bg: #e9f2fa; --ink: #18202a; --soft: #56616e; --line: rgb(30 70 110 / 0.13); --red: #dc4b30; --edge: max(clamp(18px, 6.4vw, 112px), calc(50vw - 660px)); --r: 22px; --ease: cubic-bezier(0.22, 1, 0.36, 1); --mono: 'Geist Mono Variable', ui-monospace, Consolas, monospace; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 400 17px/1.6 'Geist Variable', system-ui, sans-serif; min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: 400; }
+ul, ol { list-style: none; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; }
+.huge { font-size: clamp(40px, 6vw, 92px); }
+.big { font-size: clamp(32px, 3.5vw, 54px); }
+.mid { font-size: clamp(21px, 1.6vw, 25px); line-height: 1.25; letter-spacing: -0.02em; }
+.soft { color: var(--soft); text-wrap: pretty; }
+.mono { font: 400 14px/1.6 var(--mono); color: var(--soft); }
+
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Frosted glass over the water, and the pills that sit with it */
+.glass { background: rgb(250 253 255 / 0.8); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 14px 44px rgb(40 80 120 / 0.09); }
+.pill { display: inline-block; padding: 9px 18px; border: 1px solid var(--line); border-radius: 99px; background: rgb(255 255 255 / 0.88); color: var(--soft); font: inherit; font-size: 16px; line-height: 1.5; text-decoration: none; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+.pill:hover, a:hover .pill { color: var(--ink); border-color: rgb(24 60 95 / 0.4); }
+
+/* Each project's panel colour, ruled with the pond's grid */
+.vault { --light: #d6e1ec; }
+.wanderly { --light: #cbdfe4; }
+.grid { background-image: linear-gradient(90deg, rgb(24 60 95 / 0.09) 1px, transparent 1px), linear-gradient(rgb(24 60 95 / 0.09) 1px, transparent 1px); background-size: 28px 32px; }
+.panel { background-color: var(--light); border-radius: 16px; overflow: hidden; }
+
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: var(--ease); }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { transition: none !important; }
+}

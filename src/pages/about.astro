@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import photo from '../assets/tanvi.jpg';
+import { jobs, links } from '../content';
+import orbs from '../assets/photos/orbs.jpg';
+import threads from '../assets/photos/threads.jpg';
+import lane from '../assets/photos/lane.jpg';
+import mural from '../assets/photos/mural.jpg';
+import palace from '../assets/photos/palace.jpg';
+import bridge from '../assets/photos/bridge.jpg';
+import drive from '../assets/photos/drive.jpg';
+import corn from '../assets/photos/corn.jpg';
+// Two rows of two pairs; on a phone each pair is its own row.
+const rows = [
+  [[[threads, 'A column of small lights glowing among hanging threads in a dark room'], [orbs, 'Glowing glass orbs reflected in a mirrored room']], [[lane, 'A narrow lane at night, hung with lanterns and fairy lights'], [corn, 'Corn roasting on a coal grill by the sea on a rainy day']]],
+  [[[mural, 'A blue wall painted with scenes of people playing music, reading and eating together'], [bridge, 'A cable-stayed bridge over the sea at dusk']], [[palace, 'A palace courtyard with scalloped arches and green glass'], [drive, 'Sunset from a moving car, with the wing mirror in view']]],
+] as const;
+const skills = [['Design', 'Figma, prototyping, design systems, interaction design'], ['Code', 'React, JavaScript, Tailwind CSS, Node, SQL']];
+---
+<Base description="Tanvi Kokitkar is a product designer and developer in Bengaluru.">
+  <div class="about">
+    <div class="left">
+      <div class="photo"><Image src={photo} alt="Tanvi smiling, with projected flowers falling across them and the wall behind" widths={[480, 959]} sizes="(max-width: 860px) 90vw, 32vw" loading="eager" /></div>
+      <dl class="glass">{links.map(([k, v, href]) => <div><dt>{k}</dt><dd><a href={href}>{v}</a></dd></div>)}</dl>
+    </div>
+    <div class="right">
+      <section class="glass"><h1 class="big">About me</h1><p class="lead">I’m Tanvi, a product designer and developer in Bengaluru. I started out in front-end, and now I design products. I still build what I design.</p></section>
+      <section class="glass"><h2 class="mid">Experience</h2><ol>{jobs.map((j) => <li><p class="mono">{j.dates}</p><div><h3>{j.role}</h3><p class="org">{j.org}</p><p class="soft">{j.line}</p></div></li>)}</ol></section>
+      <section class="glass"><h2 class="mid">Skills</h2><ol>{skills.map(([k, v]) => <li><p class="mono">{k}</p><p class="soft">{v}</p></li>)}</ol></section>
+    </div>
+  </div>
+  <section class="gallery" aria-labelledby="photos">
+    <h2 class="huge" id="photos" data-calm>Photos I took</h2>
+    {rows.map((row) => <div class="row">{row.map((pair) => (
+      <div class="pair" style={`--a:${pair.reduce((n, [p]) => n + p.width / p.height, 0)}`}>
+        {pair.map(([p, alt]) => <a href={p.src} style={`--a:${p.width / p.height}`}><Image src={p} alt={alt} widths={[320, 640, 960]} sizes="(max-width: 760px) 60vw, 34vw" loading="lazy" /></a>)}
+      </div>
+    ))}</div>)}
+    <dialog aria-label="Photo"><img alt="" /><button class="pill" type="button">Close</button></dialog>
+  </section>
+</Base>
+
+<script>
+  // Photos open large on the page; without this script the links open the photo itself.
+  const dialog = document.querySelector('dialog')!, big = dialog.querySelector('img')!;
+  document.querySelectorAll<HTMLAnchorElement>('.gallery a').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    big.src = a.href; big.alt = a.querySelector('img')!.alt;
+    dialog.showModal();
+  }));
+  dialog.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => big.removeAttribute('src'));
+</script>
+
+<style>
+  .about { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(20px, 2.4vw, 36px); padding: clamp(20px, 3.4vw, 56px) var(--edge) clamp(48px, 6vw, 96px); }
+  .left { display: grid; align-content: start; gap: 16px; }
+  .photo img { width: 100%; height: auto; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: 50% 74%; border-radius: var(--r); }
+  dl { padding: 16px 22px; } dl div { display: flex; gap: 0.5em; overflow-wrap: anywhere; } dt { font-weight: 500; } dt::after { content: ':'; }
+  dd a { display: inline-block; padding: 5px 0; line-height: 1.4; text-decoration: none; } dd a:hover { text-decoration: underline; } dt { padding-top: 3px; }
+  .right { display: grid; align-content: start; gap: 16px; }
+  .right section { display: grid; gap: 16px; padding: clamp(22px, 2.4vw, 36px); }
+  .lead { font-size: clamp(18px, 1.5vw, 22px); max-width: 32em; text-wrap: pretty; }
+  ol { display: grid; }
+  li { display: grid; grid-template-columns: 11.5em 1fr; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+  h3 { font-weight: 500; font-size: 17px; line-height: 1.6; letter-spacing: 0; }
+  .gallery { display: grid; gap: 12px; padding: 0 var(--edge) clamp(48px, 6vw, 96px); }
+  .gallery h2 { justify-self: start; margin-bottom: clamp(8px, 1.4vw, 20px); }
+  .row, .pair { display: flex; gap: 12px; }
+  .pair, .pair a { flex: var(--a) 1 0; }
+  .pair a { display: block; aspect-ratio: var(--a); border-radius: 14px; overflow: hidden; cursor: zoom-in; }
+  .pair img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--ease); }
+  .pair a:hover img { scale: 1.04; }
+  dialog { max-width: none; max-height: none; padding: 0; border: 0; background: none; cursor: zoom-out; }
+  dialog img { max-width: 94vw; max-height: 90svh; border-radius: 14px; }
+  dialog button { position: absolute; right: 12px; top: 12px; background: rgb(255 255 255 / 0.92); color: var(--ink); }
+  dialog::backdrop { background: rgb(214 228 241 / 0.88); backdrop-filter: blur(10px); }
+  @media (max-width: 760px) { .row { flex-direction: column; } .row .pair { flex: none; } }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { li { grid-template-columns: 1fr; } }
+</style>

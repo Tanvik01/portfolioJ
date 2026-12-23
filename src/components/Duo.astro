@@ -1,0 +1,15 @@
+---
+// One or two iPhones side by side on a panel ruled with the pond's grid.
+import Phone from './Phone.astro';
+import type { Shot } from '../scenes';
+interface Props { shots: Shot[]; name?: string; eager?: boolean }
+const { shots, name, eager } = Astro.props;
+---
+<div class="duo panel grid" style={name && `view-transition-name:${name}`}>
+  <div>{shots.map((s) => <Phone {...s} eager={eager} />)}</div>
+</div>
+
+<style>
+  .duo { container-type: inline-size; }
+  div > div { display: flex; justify-content: center; gap: 1.6em; padding: 2.2em 0 2.6em; font-size: min(3.75cqw, 25px); }
+</style>

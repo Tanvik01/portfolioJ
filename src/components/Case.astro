@@ -1,0 +1,45 @@
+---
+// A case study: the project's picture from the home page, then its parts, then the next project.
+import Base from '../layouts/Base.astro';
+import Duo from './Duo.astro';
+import { projects } from '../content';
+import { scenes } from '../scenes';
+interface Props { id: 'vault' | 'wanderly'; headline: string; intro: string; description: string; facts: [string, string][] }
+const { id, headline, intro, description, facts } = Astro.props;
+const [nextId, next] = Object.entries(projects).find(([k]) => k !== id)!;
+---
+<Base description={description}>
+  <article class={id}>
+    <section class="top">
+      <Duo name={id} shots={scenes[id]} eager />
+      <div class="words glass">
+        <div class="lead"><h1 class="big">{headline}</h1><p class="soft">{intro}</p></div>
+        <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </section>
+    <slot />
+    <a class="next" href={next.href} data-calm><span class="huge">{next.title}</span><span class="pill">Next case study</span></a>
+  </article>
+</Base>
+
+<style is:global>
+  article { display: grid; gap: clamp(56px, 7vw, 112px); padding: clamp(12px, 2vw, 32px) var(--edge) clamp(56px, 7vw, 110px); }
+  .top, .part { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); }
+  .part { grid-template-columns: 7fr 4fr; }
+  .top .words { align-content: space-between; }
+  .words { display: grid; align-content: start; gap: 18px; padding: clamp(22px, 2.4vw, 38px); }
+  .part .words { align-self: center; }
+  .shots { display: flex; justify-content: center; align-items: center; gap: 4%; padding: clamp(24px, 4.4vw, 72px); min-height: clamp(300px, 46vw, 680px); }
+  .words dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .words dd { text-align: right; }
+  .wide { display: grid; gap: clamp(32px, 4vw, 60px); padding: clamp(22px, 3.4vw, 56px); }
+  .lead { display: grid; gap: 18px; }
+  .wide > div { display: grid; gap: 20px; }
+  .wide .big { max-width: 13em; } .wide p { max-width: 38em; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(24px, 4vw, 64px); }
+  .points li { display: grid; align-content: start; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .try { display: grid; gap: 2px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .try input { width: 100%; height: 44px; margin: 0; accent-color: var(--red); cursor: grab; }
+  .next { display: grid; justify-items: center; gap: 24px; padding: clamp(24px, 4vw, 60px) 0; text-align: center; text-decoration: none; }
+  @media (max-width: 860px) { .top, .part { grid-template-columns: 1fr; } .points { grid-template-columns: 1fr; } }
+</style>

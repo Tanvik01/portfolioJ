@@ -1,0 +1,93 @@
+---
+import Case from '../../components/Case.astro';
+import Duo from '../../components/Duo.astro';
+import choose from '../../assets/vault/choose.webp';
+import plan from '../../assets/vault/plan.webp';
+import done from '../../assets/vault/done.webp';
+import goals from '../../assets/vault/goals.webp';
+import detail from '../../assets/vault/detail.webp';
+import manage from '../../assets/vault/manage.webp';
+
+---
+<Case id="vault" headline="Saving with a finish line." description="A goal-based savings redesign for Nivora Bank: one decision per screen, progress as the product, and plans without the jargon."
+  intro="A goal-based savings redesign for Nivora Bank. Pick something you want, see the date you’ll have it, and watch the distance close."
+  facts={[["Role","Product and UI design"],["Scope","Mobile app, 17 screens"],["Kind","Self-directed practice project"]]}>
+  
+
+  <section class="wide glass" id="problem">
+    <div>
+      <h2 class="big">A balance answers one question: how much do I have?</h2>
+      <p class="soft">It doesn’t say what the money is for, or whether you’re on track. A trip, a pair of headphones and an emergency buffer all sit in the same pot.</p>
+    </div>
+    <ul class="points">
+      <li><h3 class="mid">No target, no pace</h3><p class="soft">A balance alone gives no feedback loop.</p></li>
+      <li><h3 class="mid">Setup is the drop-off</h3><p class="soft">Opening a deposit means a dense, jargon-heavy form.</p></li>
+      <li><h3 class="mid">Nothing to come back for</h3><p class="soft">A static number gives no reason to reopen the app.</p></li>
+    </ul>
+  </section>
+
+  <section class="part" id="setup">
+    <Duo shots={[{ src: choose, alt: 'Step 1 of 6: choose your goal' }, { src: done, alt: 'Goal reached: ₹30,000 saved' }]} />
+    <div class="words glass">
+      <h2 class="big">One decision per screen.</h2>
+      <p class="soft">Creating a goal is six questions, never bundled: what for, its name, how much, by when, which plan and how it’s paid.</p>
+      <p class="soft">A step counter keeps the end in view.</p>
+    </div>
+  </section>
+
+  <section class="part" id="progress">
+    <Duo shots={[{ src: detail, alt: 'Goal details, with a progress ring and recent contributions' }, { src: goals, alt: 'All goals, with a progress bar for each' }]} />
+    <div class="words glass">
+      <h2 class="big">Progress is the product.</h2>
+      <p class="soft">Every goal carries the same three facts: percentage, amount saved and time left. You never have to relearn where to look.</p>
+      <p class="soft">Opening a goal adds the next transfer and recent contributions.</p>
+    </div>
+  </section>
+
+  <section class="part" id="plans">
+    <Duo shots={[{ src: plan, alt: 'Recommended plan screen comparing three savings products' }]} />
+    <div class="words glass">
+      <h2 class="big">Products, not jargon.</h2>
+      <p class="soft">Each plan leads with its monthly amount. The rate comes second, so you compare ₹8,334 with ₹8,268 before you compare 3.5% with 7%.</p>
+      <dl>
+        <div><dt>Savings plan</dt><dd>₹8,334 a month</dd></div>
+        <div><dt>Fixed deposit</dt><dd>₹8,268 a month</dd></div>
+        <div><dt>Recurring deposit</dt><dd>₹8,200 a month</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="part" id="changes">
+    <Duo shots={[{ src: manage, alt: 'Manage goal screen: monthly contribution, pause and close' }]} />
+    <div class="words glass">
+      <h2 class="big">Plans change, so goals can too.</h2>
+      <p class="soft">Move the monthly amount and see the new finish date before you save. Auto-debit can pause for 30, 60 or 90 days.</p>
+      <div class="try">
+        <label for="monthly">Try it: ₹12,000 left on the headphones</label>
+        <input id="monthly" type="range" min="2000" max="12000" step="500" value="4000" />
+        <output for="monthly"><span id="sum">₹4,000</span> a month, done in <span id="months">3 months</span></output>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide glass" id="next">
+    <div>
+      <h2 class="big">What I’d test next.</h2>
+      <p class="soft">None of this has been user-tested. It was designed on informed assumption, and that’s the gap I’d close first.</p>
+    </div>
+    <ul class="points">
+      <li><h3 class="mid">Six steps or three</h3><p class="soft">Whether the setup flow survives contact with real users, or needs to collapse.</p></li>
+      <li><h3 class="mid">The red ring</h3><p class="soft">Whether red progress reads as “on track” or as an error.</p></li>
+    </ul>
+  </section>
+</Case>
+
+<script>
+  const LEFT = 12000; // what the headphones goal still needs: ₹18,000 of ₹30,000 saved
+  const input = document.querySelector<HTMLInputElement>('#monthly')!;
+  input.addEventListener('input', () => {
+    const n = Math.ceil(LEFT / +input.value);
+    document.querySelector('#sum')!.textContent = '₹' + (+input.value).toLocaleString('en-IN');
+    document.querySelector('#months')!.textContent = n + (n === 1 ? ' month' : ' months');
+  });
+</script>

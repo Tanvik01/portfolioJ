@@ -1,0 +1,12 @@
+---
+// A window onto a full-page design. `y` and `h` are in the design's own pixels.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; alt: string; y?: number; h: number; sizes?: string }
+const { src, alt, y = 0, h, sizes = '(max-width: 860px) 84vw, 50vw' } = Astro.props;
+---
+<Image src={src} alt={alt} widths={[480, 800, 1200, 1544]} sizes={sizes} loading="lazy" style={`aspect-ratio:${src.width}/${h};object-position:0 ${(y / (src.height - h)) * 100}%`} />
+
+<style>
+  img { flex: 1; width: 0; height: auto; object-fit: cover; border-radius: 10px; box-shadow: 0 18px 40px rgb(40 14 40 / 0.2); }
+</style>
