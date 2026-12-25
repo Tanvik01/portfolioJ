@@ -92,8 +92,8 @@ if (button) {
     if (on) ctx.resume(); else setTimeout(() => { if (!on) ctx.suspend(); }, 1200);
     update();
   });
-  // It starts by itself where the browser allows sound, and otherwise on the first tap, click or key.
+  // It starts by itself where the browser allows sound, and otherwise on the first tap, click or key outside the film.
   if (on) ctx.resume(); else ctx.suspend();
-  for (const type of ['pointerdown', 'pointerup', 'keydown']) addEventListener(type, (e) => { if (on && !document.hidden && ctx.state === 'suspended' && !button.contains(e.target as Node)) ctx.resume(); });
+  for (const type of ['pointerdown', 'pointerup', 'keydown']) addEventListener(type, (e) => { if (on && !document.hidden && ctx.state === 'suspended' && !(e.target as Element).closest('#music, video')) ctx.resume(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
 }

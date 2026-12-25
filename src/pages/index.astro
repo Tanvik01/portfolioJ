@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Duo from '../components/Duo.astro';
 import { projects, email, github } from '../content';
 import { scenes } from '../scenes';
+import film from '../assets/longlight/film.mp4';
+import poster from '../assets/longlight/poster.webp';
 ---
 <Base description="Tanvi Kokitkar is a product designer who also writes the code. Case studies: Vault, a savings app, and Wanderly, a travel site for South Korea.">
   <section class="hero"><h1 class="huge" data-calm>I design products and write the code for them.</h1></section>
@@ -19,6 +21,16 @@ import { scenes } from '../scenes';
         </div>
       </a>
     ))}
+
+    <h2 class="big" data-calm>Creative experiments</h2>
+    <article class="film glass">
+      <video src={film} poster={poster.src} width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Longlight in use: the light turns from morning to a starry night, a long press blurs the flowers, then the camera flies past butterflies to three blooms at dusk"></video>
+      <div>
+        <h3 class="mid">Longlight</h3>
+        <p class="soft">A landing page that works like a camera. Set the shutter, ISO and time of day, then hold to take the picture. Open it on desktop, you won’t regret it.</p>
+        <a class="pill" href="https://longlight-eta.vercel.app/" target="_blank" rel="noopener">Visit live site<span class="hidden"> of Longlight, opens in a new tab</span></a>
+      </div>
+    </article>
   </section>
 
   <section class="end">
@@ -40,6 +52,16 @@ import { scenes } from '../scenes';
   const form = document.querySelector<HTMLFormElement>('.cta form')!, message = form.querySelector('textarea')!;
   form.addEventListener('submit', (e) => { e.preventDefault(); location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Hello Tanvi')}&body=${encodeURIComponent(message.value)}`; });
   document.querySelectorAll<HTMLButtonElement>('.starts button').forEach((b) => b.addEventListener('click', () => { message.value = b.textContent + '. '; message.focus(); message.dispatchEvent(new Event('input')); }));
+
+  // The film plays only while it is on screen, and stays paused if the visitor paused it.
+  const film = document.querySelector<HTMLVideoElement>('.film video')!, music = document.querySelector<HTMLButtonElement>('#music')!;
+  let play = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { seen = true; if (play) film.play().catch(() => {}); }
+    else if (seen) { seen = false; play = !film.paused; film.pause(); }
+  }, { threshold: 0.35 }).observe(film);
+  // It has its own music, so the pond's stops when the film is unmuted.
+  film.addEventListener('volumechange', () => { if (!film.muted && music.getAttribute('aria-pressed') === 'true') music.click(); });
 </script>
 
 <style>
@@ -50,6 +72,12 @@ import { scenes } from '../scenes';
   .project { display: grid; grid-template-columns: 1fr 1fr; padding: 12px; border-radius: 28px; text-decoration: none; }
   .text { display: grid; align-content: center; justify-items: start; gap: 16px; padding: clamp(20px, 5vw, 84px); }
   .text .pill { margin-top: 10px; }
+  .work > h2.big { margin: clamp(40px, 5vw, 80px) 0 0; }
+  .film { padding: 12px; border-radius: 28px; }
+  video { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .film div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 32px; padding: 24px 20px 16px; }
+  .film p { grid-column: 1; max-width: 62ch; }
+  .film .pill { grid-area: 1 / 2 / span 2; }
   .end { display: grid; justify-items: center; gap: clamp(72px, 9vw, 140px); padding: clamp(80px, 10vw, 160px) var(--edge) clamp(56px, 7vw, 110px); text-align: center; }
   .note { font-size: clamp(18px, 1.5vw, 22px); }
   .cta { display: grid; justify-items: center; gap: 16px; width: 100%; }
@@ -62,5 +90,5 @@ import { scenes } from '../scenes';
   form button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #dde9f3; color: var(--ink); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; transition: background 0.2s, color 0.2s; }
   form button:hover { background: var(--ink); color: #fff; }
   .starts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  @media (max-width: 760px) { .project { grid-template-columns: 1fr; } .text { gap: 10px; padding: 22px 12px 16px; } }
+  @media (max-width: 760px) { .project { grid-template-columns: 1fr; } .text { gap: 10px; padding: 22px 12px 16px; } .film div { grid-template-columns: 1fr; justify-items: start; gap: 10px; padding: 22px 12px 16px; } .film .pill { grid-area: auto; margin-top: 10px; } }
 </style>
